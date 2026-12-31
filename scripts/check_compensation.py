@@ -1,7 +1,8 @@
 from sqlalchemy import select
 
-from src.compensation import compensation_band_eur, flight_distance_km, is_within_eu
+from src.compensation import flight_distance_km
 from src.database import SessionLocal
+from src.eligibility import check_eligibility
 from src.models import Flight
 
 with SessionLocal() as session:
@@ -9,7 +10,7 @@ with SessionLocal() as session:
 
     for flight in flights:
         distance = flight_distance_km(session, flight)
-        band = compensation_band_eur(distance, is_within_eu(session, flight))
+        result = check_eligibility(session, flight)
 
         if flight.actual_arrival is None:
             delay = "not landed yet"
@@ -21,5 +22,13 @@ with SessionLocal() as session:
             flight.origin, "->", flight.destination,
             "| distance:", round(distance), "km",
             "| delay:", delay,
-            "| possible compensation:", band, "EUR",
         )
+        print("  Eligible:", "yes" if result.eligible else "no")
+        print("  Estimated compensation:", result.amount_eur, "EUR")
+        print("  Reasons:")
+        for reason in result.reasons:
+            print("    -", reason)
+        print("  Legal basis:")
+        for reference in result.legal_basis:
+            print("    -", reference)
+        print()
