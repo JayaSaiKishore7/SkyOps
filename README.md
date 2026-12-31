@@ -4,7 +4,7 @@ A multi-agent airline assistant built with Python, FastAPI, LangGraph, RAG, Post
 
 ## Project Status
 
-Phase 1: Airline Backend — environment setup.
+Phase 1: Airline Backend — database, EU261 rules and API in progress.
 
 ## Technology Stack
 
@@ -15,7 +15,7 @@ Phase 1: Airline Backend — environment setup.
 
 ## Project Structure
 
-- `apps/` — API and dashboard applications
+- `apps/` — dashboard application (Streamlit, Phase 5)
 - `src/` — core application code
 - `database/` — database schema and seed data
 - `data/` — documents and generated data
